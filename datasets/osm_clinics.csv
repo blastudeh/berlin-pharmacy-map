@@ -1,0 +1,197 @@
+osm_type;osm_id;name;cuisine;brand;operator;access;opening_hours;wheelchair;addr:postcode;lat;lon
+node;437307174;Endokrinologie Berlin;;;;;"Mo-Tu,Th 08:00-13:00,14:00-18:00; We,Fr 08:00-13:00";;10117;52.51654760000001;13.3896483
+node;669088712;Ärztehaus Johannisthal;;;;;;yes;12487;52.439691599999996;13.500166600000002
+node;694302689;Ärztehaus am Roedeliusplatz;;;;;;limited;10365;52.51514159999999;13.4909414
+node;872223518;Ärztehaus;;;;;"Mo,Tu,Th 08:30-13:00,14:00-18:00; We,Fr 08:30-14:00";yes;;52.49884529999999;13.419859700000002
+node;874357625;MVZ am Moritzplatz;;;;;"Mo,Tu,Th 08:00-18:00; We,Fr 08:00-12:00";yes;10969;52.50279230000001;13.4132967
+node;911925361;Ärztehaus Damerowstraße;;;;;;limited;13187;52.5721447;13.4169764
+node;933513566;Ärztehaus am Schlachtensee;;;;;;yes;14129;52.43935449999999;13.2152923
+node;1038248666;Chirurgie & Orthopädie am Ostkreuz;;;Dr. med. Christoph Graf von Matuschka  Dr. med. Christoph Lemke;;"Mo-Th 08:00-12:00,14:00-17:00; Fr 08:00-12:00";yes;10245;52.5044921;13.4680671
+node;1168212013;MVZ-Vitalis;;;;;"Mo-Th 07:30-19:00; Fr 07:30-18:00; Sa 09:00-12:00";yes;12349;52.42278679999999;13.4352588
+node;1217659471;Nierenzentrum Zehlendorf;;;Dr. med. Sylvia Petersen;;"Mo-Sa 07:30-15:00; Sa 07:30-19:30";;14163;52.4441303;13.2385855
+node;1272472319;DTZ Berlin - Ärztehaus Kadiner Straße;;;;;Mo-Fr 08:00-18:00;yes;10243;52.51516459999999;13.4511418
+node;1336685638;Ärztehaus;;;;;;yes;;52.536954900000005;13.2044575
+node;1618861746;Ärzte Zentrum Köpenick;;;;;;;;52.4472814;13.5758681
+node;1724523076;Tagesklinik unter den Eichen;;;;;"Mo-Th 08:00-15:00; Fr 08:00-13:00";;12205;52.44445059999999;13.291261900000002
+node;1732901969;Medico Leopoldplatz;;;MEDICO LEOPOLDPLATZ Service GmbH;;Mo-Fr 07:30-20:00,08:00-16:30;limited;13353;52.546623200000006;13.3581741
+node;1734428743;Ärztehaus;;;;;;yes;13156;52.58092370000001;13.402647
+node;1974936511;Praxis für Radioonkologie und Strahlentherapie;;;;;;;;52.49106429999999;13.2929804
+node;2021436781;"Sana Gesundheitszentrum Marzahn ""Ernst Ludwig Heim""";;;Sana Gesundheitszentren Berlin-Brandenburg;;;yes;12681;52.527514000000004;13.5419927
+node;2105895889;Ärztehaus am Tempelhofer Hafen;;;;;Mo-Su 10:00-20:00;yes;12099;52.4555574;13.3860897
+node;2126141390;Ärztehaus;;;;;;yes;13507;52.59139350000001;13.2837171
+node;2335086445;"Sana Gesundheitszentrum Friedrichshain ""Frédéric Joliot-Curie""";;;Sana;;;yes;10245;52.5122055;13.4551298
+node;2435045640;Rückenzentrum am Markgrafenpark;;;;;;limited;10969;52.50674799999999;13.3946085
+node;2495554370;MVZ Diagnostisches Zentrum Kreuzberg;;;;;;yes;;52.489655299999995;13.3887577
+node;2509419045;Ärztehaus Neubritzer Tor;;;;;;no;12051;52.4644914;13.433229600000002
+node;2557712726;Magnet MVZ Berlin;;;;;Mo-Fr 07:30-18:30;limited;10559;52.525061599999994;13.3441342
+node;2821025302;Nierenzentrum Charlottenburg;;;;;Mo,Tu,Th,Fr 08:00-12:00;yes;10627;52.507686299999996;13.3060017
+node;2851155103;Zahnklinik/Zahnärztlicher Notfalldienst;;;;;Mo-Fr 17:00-21:00, Sa 17:00-01:00, Su,PH 13:30-21:30;yes;14197;52.4766498;13.3133427
+node;3052717234;Praxis für Kinder Sana MVZ Mühlengrund;;;Sana Kliniken;;;;13053;52.56139559999999;13.5093311
+node;3310721906;Ärztehaus Galenusstraße;;;;;;;13187;52.580674;13.4238384
+node;3374664253;Frauenheilkunde und Geburtsmedizin;;;;;;;;52.5425166;13.343078
+node;3374664287;Klinik für Anästhesiologie und operative Intensivmedizin;;;;;;;;52.54147540000001;13.3441244
+node;3374664288;Klinik für Augenheilkunde;;;;;"Mo-Th 07:30-16:00; Fr 07:30-15:00";;;52.541412599999994;13.3425037
+node;3374664289;Klinik für Neurologie;;;;;;;;52.541525199999995;13.3455055
+node;3374664291;Klinik für Psychiatrie, Psychosomatik und Psychotherapie des Kindes- und Jugendalters;;;;;"Mo-We 08:00-18:00; Th 08:00-15:30; Fr 08:00-15:00";;;52.54118760000001;13.3412877
+node;3374665793;Kliniken für Kinderheilkunde und Kinderchirurgie;;;;;;;;52.54242450000001;13.341870300000002
+node;3374665794;Institut für Tropenmedizin und Internationale Gesundheit;;;;;;;;52.5398016;13.3452252
+node;3442710834;Ärztehaus Karow;;;;;;limited;13125;52.61166329999999;13.473966400000002
+node;3566078016;Ärztehaus Karlshorst;;;;;"""je nach Praxis""";yes;10318;52.482550899999985;13.5263205
+node;3656692668;MVZ Mariendorf;;;;;"""nach Vereinbarung""";;12109;52.44694719999999;13.3851994
+node;3772788958;Hals-, Nasen-, Ohrenheilkunde;;;;;;;;52.541643300000004;13.3455488
+node;3772788960;Strahlentherapie Ambulantes Gesundheitszentrum;;;;;;;;52.5401501;13.3443105
+node;3772788961;Nuklearmedizin Funktionsdiagnostik;;;;;;;;52.5402208;13.3444199
+node;3772788962;Pharmakovigilanz- und Beratungszentrum für Embryonaltoxikologie;;;;;;yes;;52.5397442;13.3452304
+node;3772789057;Klinik für Nuklearmedizin;;;;;;;;52.540778899999985;13.3442093
+node;3772789058;Medizinische Klinik m.S. Infektiologie;;;;;;;;52.5402731;13.3452272
+node;3772789059;Medizinische Kliniken;;;;;;;;52.5426569;13.345109500000001
+node;3772789060;Mund, Kiefer, Gesichtschirurgie;;;;;;;;52.5417485;13.345522000000003
+node;3772789061;Unfall- und Wiederherstellungschirurgie;;;;;;;;52.54130399999999;13.3440723
+node;3772804457;Klinik für Strahlenheilkunde;;;Charite Campus Virchow Klinik;;;;;52.5407931;13.3444675
+node;3869328066;MVZ Dr. Kaleth & Kollegen;;;;;"Mo-Th 07:30-19:30; Fr 07:30-18:00";yes;10625;52.511583699999996;13.3109098
+node;3887646745;Hormon- und Kimderwunsch;;;;;;;10719;52.4998115;13.3251674
+node;3923385926;Avicenna Klinik;;;;;;;10709;52.4986743;13.306612
+node;4136419292;Ärztehaus Mitte Medizinisches Versorgungszentrum;;;MikroMy med. Versorgung Gesellschaft für mikrobiologische und mykologische Diagnostik mbH;;"Mo,We,Th 09:00-12:00,13:15-16:00; Tu 10:00-12:00,13:15-17:00; Fr 09:00-12:00, Fr 12:00+ ""nach Vereinbarung""; PH off";limited;10117;52.51216829999999;13.380266600000002
+node;4317329217;MVZ Spandau Neukölln;;;Dekra Al-Saidi;;Mo-Fr 09:00-14:00;;13585;52.5426915;13.2059274
+node;4317979052;MVZ Zehlendorf;;;üBAG AnthroMed BB;yes;;yes;14169;52.4517261;13.2630571
+node;4436482371;MVZ Gesundbrunnen;;;MVZ Adiuvare Berlin GmbH;;Mo-Fr 08:00-18:00;yes;13357;52.5529651;13.3802138
+node;4448386321;Gesundheitszentrum;;;;;"Mo,Tu,Th 08:00-14:00,15:00-18:00; We,Fr 08:00-14:00";;13403;52.5674668;13.314955200000002
+node;4450678325;copv.berlin;;;;;"Mo,Tu,Th 08:00-12:00,13:00-16:00; We 09:00-15:00; Fr 08:00-14:00; Sa,Su,PH off";yes;12247;52.431273000000004;13.3365873
+node;4553683090;Medio Berlin Ärztehaus Mitte;;;Medio Berlin Ärztehaus;;"""verschiedene Öffnungszeiten je Praxis""";yes;13347;52.54158439999999;13.3688768
+node;4834609482;MVZ Pankow Innere Medizin;;;;;Mo-Fr 08:00-12:00, Mo-Th 15:00-18:00;;13187;52.569686999999995;13.4062108
+node;5030326571;MVZ am Bahnhof Spandau;;;;;"Mo,Tu,Th 08:00-12:00,15:00-18:00; We,Fr 08:00-12:00";limited;13597;52.53585209999999;13.1952319
+node;5037228530;Ärzte Zentrum am Markt;;;;;;;12587;52.450855;13.6238856
+node;5049915761;B18 Gesundheitszentrum;;;B18 Gesundheitszentrum Wilmersdorf;;;yes;10715;52.4862047;13.3324816
+node;5186166876;MVZ Windscheidstraße;;;Dr. med. Roman M. Skoblo;;"Mo 12:00-17:00; Tu, Th 08:30-17:00; We, Fr 08:00-14:00";;10627;52.505693499999985;13.2993132
+node;5223291551;Ärztehaus Danziger Tor;;;;;;yes;;52.5410308;13.413617
+node;5318240550;Ärztehaus am Kranoldplatz;;;;;;;12209;52.427322999999994;13.326284100000002
+node;5325121987;Ärztehaus Mahlsdorf;;;;;;;;52.511098999999994;13.612107700000001
+node;5337915341;OP-Zentrum Spichernstraße;;;;;;;10777;52.49697629999999;13.3316596
+node;5418942204;Nierenzentrum Lichtenberg;;;Dr. med. Franz Otto;;"Tu 08:00-12:00; Th 08:00-13:00";yes;10367;52.52382189999999;13.4800578
+node;5451412274;Ärzte Schönhauser;;;Ärzte Schönhauser Berlin e.V.;;;yes;10437;52.54920459999999;13.412846700000001
+node;5779019383;Biberburg Med-Service GmbH;;;;;"Fr 08:30-14:00; Th 09:00-18:30; Mo-We 08:30-18:30";yes;;52.49789990000001;13.1806609
+node;5890341827;Hausärztlich-Internistisches Versorgungszentrum;;;MVZ - GbR;;;no;13405;52.561943299999996;13.3321631
+node;5903202921;HELIOS Medical Center Berlin-Weißensee;;;Helios Kliniken;;Mo,Th 08:00-12:30, Tu,Fr 08:00-13:00, We 08:00-15:00, Mo,Th 13:00-17:00, Tu 14:00-18:00;yes;13088;52.55033379999999;13.4591399
+node;6171061086;Arztpraxen;;;Irina Hort, Svetlana Hude, Elsa Schaubert;;;;10318;52.4788507;13.524287600000001
+node;6347320701;CPC;;;Evangelisches Krankenhaus Königin Elisabeth Herzberge gemeinnützige GmbH (KEH gGmbH);;;;10369;52.52704020000001;13.478807300000001
+node;6441944584;Ärztehaus;;;;;;;10627;52.50704299999999;13.306271900000002
+node;6513517778;Psychiatrische Institutsambulanz;;;Charité;;;;;52.5263283;13.3757999
+node;6710135969;Medizinisches Versorgungszentrum am Alexianer St. Joseph-​Krankenhaus Berlin-​Weißensee;;;;;;;13088;52.552013499999994;13.4662422
+node;7232410182;Hochschulambulanz Charité Buch;;;Charité;;;;;52.62672869999999;13.507087600000002
+node;7613394448;Ärztehaus Hohenzollerndamm;;;;;;;10713;52.488605;13.3012964
+node;7640755741;Ästhetikwelt-Berlin;;;;;"Mo-Fr 10:00-18:00; Sa 10:00-14:00";;12159;52.47673009999999;13.342271600000002
+node;7680987922;MVZ psychische Gesundheit;;;Dr. Panitz & Kolleginnen und Kollegen;;"""nach Vereinbarung""";;10715;52.4793847;13.3276218
+node;7831880615;ZAR Berlin;;;Nanz medico GmbH & Co. KG;;;;10115;52.5292555;13.3930716
+node;7994883600;Ärztehaus;;;;;"""verschieden Ärzte""";;;52.49761299999999;13.2958406
+node;8000598805;Ärztehaus;;;;;;;10715;52.48670769999999;13.3215078
+node;8245997146;Panomarana Klinik;;;;;;;10715;52.48623549999999;13.3323975
+node;8358306416;Ärztehaus am Europacenter;;;;;;;10787;52.5043567;13.3410049
+node;8378417924;Ärztehaus;;;;;;yes;10319;52.4977918;13.509740000000003
+node;8435708025;Zentrales Schlaflabor;;;ZSL – Zentrales Schlaflabor – Dienstleistungs GmbH;;;;10709;52.4971645;13.306637700000001
+node;8491450219;Ärztehaus;;;;;Mo-Fr 08:00-19:00;;13055;52.533436;13.4768042
+node;8662563074;Perspektive Daheim;;;;;;;10243;52.5116602;13.448904
+node;8850856433;Ärztehaus am Birnhornweg;;;"Dr. med. Christian Wettich;Beate-Maria Wernitzki;Dr. med. Thomas Hucklenbroich";;Mo-Th 08:00-18:00,Fr 08:00-13:00,Sa 09:00-12:00;;12107;52.42402159999999;13.3945755
+node;9178079418;Ärztehaus;;;;;;;;52.51058689999999;13.2863591
+node;9257846271;MVZ Wedding;;;Vivantes;;;yes;13353;52.5493363;13.3534183
+node;9292210614;MVZ Adlershof Vivantes Kardiologie;;;Vivantes;;;yes;;52.428231399999994;13.537966300000003
+node;9523939998;MVZ Medizin der Mitte;;;;;Mo-Fr 08:00-18:00;no;;52.526664999999994;13.3520293
+node;9971870799;Meoclinic;;;;;Mo - Th 08:00-19:00, Fr 08:00-18:00;yes;10117;52.51327700000001;13.389756
+node;10116298591;Hausärztlich-internistische Praxis Lankwitz;;;VitaMed GmbH - Medizinisches Versorgungszentrum Cochem-Zell;;;;12249;52.42437159999999;13.3506944
+node;10231199971;Charité Comprehensive Cancer Center;;;;;;yes;10115;52.527844400000006;13.3747037
+node;10292325696;MRT-Akademie;;;MRT-Akademie;;"Mo-Th 08:00-19:00; Fr 08:00-18:00";;10623;52.506745499999994;13.3285989
+node;10680229526;Lasermed Augenarzt Kreuzberg;;;Lasermed;;;;10961;52.4930758;13.3884974
+node;10829070905;Spreemedizin Berlin MVZ;;;;;"Mo-Tu, Th 09:00-13:00, 14:00-17:00; We 09:00-13:00, 14:00-18:00; Fr 09:00-13:00";;10409;52.54093899999999;13.4391681
+node;10975186174;Ärztezentrum Axel-Springer-Passage;;;;;;;;52.50765779999998;13.3948073
+node;11021391904;open.med Berlin-Lichtenberg;;;Ärzte der Welt e.V.;;"Mo 11:00-15:00; We 14:00-18:00";;10317;52.5093177;13.5006735
+node;11148267382;Ärztezentrum Haus B;;;;;;;;52.53790399999999;13.6021753
+node;11160773805;Schlaf-Atem-Zentrum;;;Löwenstein Medical;;Mo-Th 08:00-15:00;;13125;52.63563659999999;13.4939833
+node;11601418469;Orthomed Berlin;;;;;"Mo-Tu 08:00-09:00,10:00-13:00,14:00-17:00; We-Fr 08:00-09:00,10:00-13:00";;10243;52.508441499999996;13.4500858
+node;12026565069;Praxis für Kinder- und Jugendlichenpsychotherapie;;;;;;;;52.43661709999999;13.461085
+node;12056138475;Ärztehaus;;;;;;;12489;52.439635499999994;13.5441193
+node;12160553755;Infektiologie Ärzteforum Seestraße;;;Infektiologie Ärzteforum Seestraße MVZ GmbH;;"Mo 08:00-18:00; Tu 08:00-20:00; We 09:00-14:00; Th 08:00-18:00; Fr 08:00-14:00";;;52.5537098;13.359557800000001
+node;12208720830;Ärztehaus in Zehlendorf;;;;;;limited;14129;52.42693959999999;13.216605100000002
+node;12218907397;Fertility Center Berlin;;;;;"Mo-Th 07:00-19:00; Fr 07:00-18:00";;;52.52067149999999;13.2759727
+node;12280025745;Coagumed Gerinnungszentrum GmbH;;;Dr. med. Christoph Sucker;;"Mo,Tu,Th 08:00-16:00; We,Fr 08:00-13:00";;10789;52.503560499999985;13.3391673
+node;12362949029;Ärzte-Zentrum Lichtenrade;;;;;;;;52.38652259999999;13.402754100000001
+node;12364583086;M1 Med Beauty;;;;;;;;52.442962599999994;13.5694936
+node;12492076306;MVZ Pankow Innere Medizin;;;;;"Mo-Th 08:00-12:00,15:00-18:00; Fr 08:00-12:00";yes;13187;52.5701535;13.4110031
+node;12734713116;Ärztehaus;;;;;;yes;;52.5346893;13.3977102
+node;12876405101;Medical Clinic for Endocrinology and Metabolic Medicine (incl. Department of Lipid Metabolism);;;;;;;10117;52.5244649;13.379075700000001
+node;12896993603;;;;;;"Mo-Th 07:30-19:30; Fr 07:30-14:30";;12557;52.444549;13.568391200000002
+node;13238686401;Charité Fortbildungsakademie;;;Charité;;;;13627;52.5454657;13.31796
+node;13340684279;Psychotherapeutische Hochschulambulanz der IPU Berlin;;;International Psychoanalytic University Berlin gGmbH;;;;10559;52.52365649999998;13.343561300000001
+node;13434315405;Vivantes Kinder-MVZ;;;Vivantes;;"Mo-Fr 08:00-09:00 ""mit Termin""";;10249;52.524996999999985;13.438654000000001
+node;13463730286;MVZ Allgeneinmedizin im Friedrichshain;;;;;"Mo,Tu 08:00-17:00; We,Th 08:00-16:00; Fr 08:00-13:00";;10249;52.5236661;13.4499984
+node;13526904501;Via Physio;;;;;;;;52.540243;13.3941289
+node;13612550977;Medical Park Alpha - Reha Berlin;;;;;;;10557;52.523480299999996;13.3467647
+node;13640779025;Ceres Kinderwunschzentrum Berlin;;;;;"Mo,We,Fr 07:30-18:00; Tu,Th 08:00-18:00";;10787;52.505763800000004;13.349409600000001
+node;13801564185;Eterno;;;Eterno Health GmbH;;;;10179;52.5160907;13.4154373
+node;13871371240;Chirurgische Kliniken;;;;;;;;52.5416031;13.342541
+node;13871371241;Spezialchirurgische Kliniken;;;;;;;;52.54173569999999;13.345189200000002
+node;13894818201;Ärztehaus 56;;;;;;;10247;52.51442049999999;13.465463500000002
+node;13958254683;MY HEALTH & BEAUTY;;;MY HEALTH & BEAUTY Clinic GmbH;;Mo-Sa 10:00-20:00;;13357;52.54973420000001;13.3896658
+node;14006277840;Nephrologie und Dialyse im Alwall-Haus;;;Dr. med. Novender und PD Dr. med. Peter Nickel;;;;13125;52.6411945;13.4980096
+node;14008212661;Praxisklink Charlottenburg;;;PkC-Praxisklinik Charlottenburg GmbH;;Mo-Th 07:00-17:00;;10627;52.5117448;13.3047455
+node;14016979278;Herr Dr. med. Stefan Henning;;;;;"We off; Th 13:00-18:00; Fr 09:00-12:30; Sa off; Su off; Mo-Tu 09:00-14:30";;10707;52.5003757;13.3195055
+node;14099255997;Diabetes & Gefäßzentrum Ost - DGZO I Dr. Fiedler & Dr. Stützer;;;Dr. Fiedler & Dr. Stützer GbR;;Mo-Fr 08:00-13:00, Mo-Tu 14:00-18:00;;13051;52.5664868;13.5087482
+node;14354537985;UroSpandau;;;;;;;13597;52.53625199999998;13.1961523
+relation;2016769;Ärztehaus Adlershof;;;;;;yes;12489;52.431856898548794;13.537302664666518
+relation;5996326;Gesundheitszentrum Springpfuhl;;;;;"Mo,We-Fr 05:45-20:30; Tu 05:45-21:00; Sa 08:00-12:00";yes;12681;52.52625829329525;13.534395365129587
+relation;12224432;Ärztezentrum 5Morgen;;;;;;yes;14195;52.45143127593586;13.270133176676149
+relation;12232954;Ärztehaus Friedrichshain;;;NWI Fixtures & Services GmbH;;;yes;;52.52320265977099;13.440498534506762
+way;18504893;Ärztehaus;;;;;"""Unterschiedlich je Praxis""";yes;13125;52.63597216250659;13.493225457489963
+way;23484458;Ärztehaus am Hohenzollerndamm;;;;;;;;52.49168365238822;13.317193544795158
+way;24273583;Vivantes – Haus Jahreszeiten;;;Vivantes;;24/7;;10249;52.52456951695102;13.427873721859573
+way;25041074;VitaHaus Marzahn;;;;;;;12689;52.567796664895376;13.572285353302682
+way;26476199;Ärztehaus Ruschestraße;;;;;Mo-Fr 08:00-18:00;yes;;52.51495816057452;13.485395218193759
+way;27702491;Ärztehaus;;;;;"""different doctors with different opening hours""";yes;12623;52.51089808851495;13.614587757256853
+way;27732969;Gesundheitszentrum Prerower Platz;;;;;;yes;13051;52.565068139656965;13.507536586414522
+way;28163269;Ärztehaus Dr. Karl Kollwitz;;;Sana Kliniken Berlin-Brandenburg GmbH;;Mo-Fr 06:30-20:30;yes;10409;52.545872742524466;13.428776077825793
+way;29387900;Ambulatorium Schillingstraße 12;;;;;;no;;52.518843039094705;13.421998825319147
+way;29405881;Ärztehaus;;;;;;yes;13057;52.56779851939;13.525563575109516
+way;31795318;KfH-Nierenzentrum;;KfH;;;;;13509;52.58809943175692;13.316389922750036
+way;32361819;Deutsches Herzzentrum der Charité - Standort Augustenburger Platz;;;;;;yes;13353;52.54225489240417;13.347347194593164
+way;34059373;Ärztehaus;;;;;;yes;12687;52.555458270680795;13.561287778351048
+way;35000389;Ärztehaus Mehrower Allee;;;;;;;12687;52.55573104416854;13.563217944793958
+way;37198660;Klinik für Geriatrie;;;Vitanas;;24/7;;13435;52.60455083392274;13.356000935249984
+way;38320233;Policum Fennpfuhl;;;;;Mo-Fr 07:00-20:00;yes;10369;52.52797579818864;13.467678037641996
+way;38320240;Ärztehaus;;;;;;limited;10369;52.527424330746115;13.468538076331233
+way;41276332;ÄrtzeZentrum Ruschestraße;;;;;;;10365;52.51492505518403;13.485866154139499
+way;41440954;Ärztehaus;;;;;;yes;;52.51194452570546;13.509425873456605
+way;44131402;Medicum Ärztehaus Rudolf Virchow;;;;;;limited;13055;52.54053941816046;13.48672610687111
+way;50064526;Ärztehaus;;;;;;;12207;52.41204784476895;13.319781393885739
+way;52721587;"Gesundheitszentrum Marzahn ""Ernst-Ludwig Heim""";;;Sana;;;;;52.52750553286443;13.541969424950004
+way;60108530;Tagesklinik Esplanade;;;;;"Mo-Th 08:00-18:00; Fr 08:00-13:00";;13187;52.557406172150216;13.410571264240945
+way;75858283;Ärztehaus;;;;;;yes;;52.49791288594972;13.509835594525963
+way;80937009;Ärztehaus Grimaustraße;;;;;;;12439;52.45187744013164;13.521295170731106
+way;88847746;Fachärztezentrum Pankow;;;;;individual;yes;13187;52.57080413158213;13.410630638302683
+way;94817758;Ärztehaus;;;;;;;12621;52.50608984157176;13.591633683628917
+way;94817763;Facharztzentrum;;;;;;;12621;52.507117444922855;13.592370394201849
+way;97207587;Ärztehaus der WBG Zentrum eG;;;WBG Zentrum eG;;24/7 closed;;10409;52.54536856721082;13.44772057534885
+way;98338145;;;;;;;;12043;52.484753486131524;13.428576219574659
+way;122372019;Ärztehaus;;;;;"Mo-Tu 07:30-22:00; We-Th 07:00-22:00; Fr 07:00-23:00; Sa off; Su 15:00-21:00 ""nur Sauna""";yes;10318;52.49174031759212;13.524234307181267
+way;137930296;MVZ in der Villa;;;Helios Kliniken;;Mo-Tu 08:00-18:00, We 08:00-19:00, Th 08:00-18:00, Fr 08:00-14:00;yes;12207;52.430307272424116;13.318440909795655
+way;138539479;Ärztehaus am Jungfernstieg;;;;;;;12207;52.42965252729366;13.32613249857669
+way;150566434;Havelklinik;;;Privatklinik Spandau PKS GmbH;;;;13595;52.502711536046746;13.180333906894788
+way;150809994;Ärztehaus an den Treptowers;;;;;Mo-Fr 08:00-20:00;yes;12435;52.4939768736346;13.459892852114857
+way;160618100;"Gesundheitszentrum ""Am grünen Band""";;;;;Mo-Fr 07:00-18:00;yes;12629;52.545110039309215;13.594432415879103
+way;174644653;Ärztehaus Mitteltrakt;;;;;;;;52.44008987522129;13.59430923215382
+way;174644654;Ärztehaus Nordflügel;;;;;Mo-Fr 08:00-18:00;;;52.44065692397421;13.594174590082865
+way;174644663;Ärztehaus Südflügel;;;;;;;;52.439747595672095;13.594099921706691
+way;184107767;Medical Park Berlin Humboldtmühle;;;;;Mo-Fr 08:00-17:00;yes;13507;52.59336346111504;13.279552789723116
+way;184432140;Ärztezentrum Ruschestraße;;;;;;;;52.515055200430886;13.486928753810746
+way;220402595;KfH Nierenzentrum;;KfH;;;"Mo,We,Fr 08:00-14:00; Tu,Th 13:00-18:00";;;52.47889784296239;13.429087549989735
+way;245299948;Ärztehaus Marzahn-West;;;;;;;12689;52.56861470059987;13.550660351972562
+way;259042564;Ärztehaus Florastraße 44;;;;;;yes;13187;52.566250429309875;13.40933789537244
+way;259449429;MVZ Berlin Rudow;;;;;"Mo-Fr 08:00-19:00; Sa ""nach Vereinbarung""";;12355;52.41454836306741;13.496780452490043
+way;270158086;Gesundheitszentrum;;;;;;;;52.560933113984966;13.368744526437327
+way;277699274;Ärztehaus am Stadtpark;;;;;"Mo,We 08:30-18:00; Tu,Th 08:30-19:00; Fr 08:30-18:00; Sa 10:00-12:00";limited;12167;52.4518127681353;13.333343383600939
+way;318581439;;;;;;;;14195;52.44909232344798;13.268819871919058
+way;318581458;Sport-Gesundheitspark;;;;;;;14195;52.450019067380815;13.26828647428745
+way;318581473;Westklinik Dahlem;;;;;10:00 - 20:00;yes;14195;52.4497139054141;13.268705570966889
+way;318581474;Haus 225;;;;;;;14195;52.449767788751984;13.26938282464297
+way;342388816;Ärztezentrum Spandau;;;;;;;;52.547606194011905;13.17700141753217
+way;546797635;Klinik Nikolassee;;;;;;;14129;52.43351910965783;13.202647056505535
+way;970838194;Immanuel Krankenhaus Berlin;;;;;;;;52.41813504293999;13.163906261176487
+way;1075190102;Gesundheitszentrum MACH160;;;;;;;12349;52.41539561312821;13.403043145606963
+way;1433767664;Tagesklinik St. Wunibald;;;Alexianer St. Joseph Berlin-Weißensee GmbH;;;yes;13088;52.55183551944942;13.467992173025616
