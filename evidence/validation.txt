@@ -1,0 +1,18 @@
+PASS  Restaurants           4750 objects | both joins and all three indicators
+PASS  Cafes                 2618 objects | both joins and all three indicators
+PASS  Fast food             2872 objects | both joins and all three indicators
+PASS  Pharmacies             673 objects | both joins and all three indicators
+PASS  Supermarkets          1380 objects | both joins and all three indicators
+PASS  Playgrounds           5560 objects | both joins and all three indicators
+PASS  Charging stations     1802 objects | both joins and all three indicators
+PASS  Clinics                196 objects | both joins and all three indicators
+PASS  Three map styles and pharmacy evidence tables
+Snapshot: Geofabrik Berlin OSM extract • 2026-11-23T21:21:17Z
+
+Streamlit app interaction checks (Streamlit AppTest)
+Default view: Pharmacies / All / PLZ / per 10,000 / Choropleth — 673 places; 7 zero-count areas; highest rate 9.68.
+Heatmap and clustered markers — 673 places each.
+District selection — 673 assigned pharmacy objects.
+Restaurants — 4,750 places; Italian cuisine filter — 743 places.
+Clinics — 196 places.
+The app completed each control change without a Streamlit exception.

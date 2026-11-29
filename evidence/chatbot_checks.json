@@ -1,0 +1,18 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "transport": "Local OpenAI-compatible llama.cpp server; same context builder and streaming client as the app; independent questions.",
+  "responses": [
+    {
+      "question": "How many pharmacy objects are shown? Give just the number.",
+      "answer": "673"
+    },
+    {
+      "question": "How many postal areas have zero mapped pharmacies before applying the population threshold? Give just the number.",
+      "answer": "10553"
+    },
+    {
+      "question": "Which postal codes tie at the minimum defined pharmacy rate? List the codes.",
+      "answer": "10785, 12683"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Check,Result
+Objects in source,673
+Missing name,3/673 (0.4%)
+Missing brand,659/673 (97.9%)
+Same-name pairs within 10 metres,1
+Outside Berlin district polygons (valid coordinates),0
+Without a postal polygon match,0
+Missing or outside coordinate plausibility box,0
+Postcode tag present,557/673 (82.8%)
+Tagged postcode agrees with join (comparable rows),468/557 (84.0%)
+Postal areas with zero mapped objects,7
