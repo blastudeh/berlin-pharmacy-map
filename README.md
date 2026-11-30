@@ -32,7 +32,7 @@ Which postal areas have the fewest mapped pharmacies per 10,000 residents? The d
 
 5. In the default view, check **673** mapped places and **7** areas with zero. Scroll to **Lowest values first**. Six postal areas have a rate of zero. PLZ **14053** has zero objects and 139 residents, below the 500-resident threshold. Its rate is blank. Switch to District or choose the heatmap or clustered markers, then return to the default view before comparing chatbot answers.
 
-6. For a hosted chatbot, open **Chat assistant (LLM settings)**, select your provider, enter a valid model and your own API key in the password field. The map and table work without a key. Alternatively, set a single genuine provider key in the private file `.streamlit/secrets.toml`. Keep the key out of Git. For a locally running Ollama model, select **Custom**, use its local /v1 endpoint and enter a placeholder key if the local server does not require one. A cloud deployment cannot reach a model running on your laptop through localhost.
+6. Open **Chat assistant**, select an example and click **Ask example**, or enter a five-digit postcode. The built-in assistant answers directly from the selected data without API credentials.
 
 ## Follow the build from the original starter
 
@@ -52,7 +52,7 @@ Which postal areas have the fewest mapped pharmacies per 10,000 residents? The d
 | Spatial analysis | core/analysis.py | Spatial joins, empty areas, projected area and population rates |
 | Quality | core/analysis.py | Name coverage, near-duplicate pairs, geographic and postcode checks |
 | Dashboard | main.py, core/methods.py | Filters, three maps, ranking and CSV export |
-| Chat | core/chat.py | Only the current aggregated table, selected settings, quality summary and conversation are sent |
+| Chat | core/builtin_chat.py | Answers from the filtered table and source quality checks in the app |
 | Evidence | evidence/, Berlin_OSM_Report.pdf | Original snapshot, comparison table, checks and interpretation |
 
 ## Data and reproducibility
@@ -77,6 +77,6 @@ For a later live refresh, run `python download_osm.py Pharmacies` for one source
 
    This sequence is for a new empty repository. Confirm that the staged list contains the eight OSM CSVs and excludes your secrets and .venv. For teacher validation, use `git remote -v` and `git log -1 --oneline --decorate`.
 
-3. Sign in to https://share.streamlit.io with your GitHub account. Create an app from this repository, branch **main**, entry point **main.py**. In advanced settings select Python **3.12**. For shared chatbot access, store a dedicated, spending-limited provider key in the app's Secrets settings. Alternatively users can enter their own key in the sidebar.
+3. Sign in to https://share.streamlit.io with your GitHub account. Create an app from this repository, branch **main**, entry point **main.py**. In advanced settings select Python **3.12**. The built-in assistant needs no additional setup.
 4. Open the deployed URL, check the default metrics, try the three questions in the report and verify at least two against the downloaded table. Record any discrepancies if your provider or data differs.
 5. Submit the **GitHub repository URL**, **Streamlit app URL**, and **Berlin_OSM_Report.pdf** in Moodle. A local localhost URL is only accessible on your own machine. The ZIP is a complete project copy for running and validation.
