@@ -8,7 +8,7 @@ from folium.plugins import HeatMap, MarkerCluster
 from streamlit_folium import st_folium
 
 from config import pdict as CFG
-from core import chat
+from core import builtin_chat
 from core.analysis import DATA, load_areas, load_points, assign_area, category_values, residents_by_area, aggregate, quality_report
 
 
@@ -99,5 +99,4 @@ def make_streamlit_app():
         st.dataframe(quality,hide_index=True)
     if not len(mapped):
         st.warning('No mapped places match this selection in the chosen areas.')
-    ctx = chat.build_context(src,cat,area,indicator,mode,key,mapped,agg,quality)
-    chat.render_chat(ctx,CFG)
+    builtin_chat.render_chat(table, key, src, cat, indicator, quality)
