@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from config import pdict as CFG
+from osm_berlin.geo_analysis.domain.indicators import per_10k_residents, per_km2
 
 DATA = Path(__file__).resolve().parents[1] / 'datasets'
 
@@ -54,9 +55,9 @@ def aggregate(points, areas, key, indicator, residents):
     result['count'] = result[key].map(points[key].value_counts()).fillna(0).astype(int)
     result['area_km2'] = result.to_crs(CFG['crs_metric']).area / 1e6
     if indicator == CFG['indicators'][2]:
-        result['value'] = 10000 * result['count'] / result.Einwohner.where(result.Einwohner >= CFG['min_residents'])
+        result['value'] = per_10k_residents(result['count'], result.Einwohner, CFG['min_residents'])
     elif indicator == CFG['indicators'][1]:
-        result['value'] = result['count'] / result.area_km2.where(result.area_km2 > 0)
+        result['value'] = per_km2(result['count'], result.area_km2)
     else:
         result['value'] = result['count']
     return result

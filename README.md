@@ -80,3 +80,80 @@ For a later live refresh, run `python download_osm.py Pharmacies` for one source
 3. Sign in to https://share.streamlit.io with your GitHub account. Create an app from this repository, branch **main**, entry point **main.py**. In advanced settings select Python **3.12**. The built-in assistant needs no additional setup.
 4. Open the deployed URL, check the default metrics, try the three questions in the report and verify at least two against the downloaded table. Record any discrepancies if your provider or data differs.
 5. Submit the **GitHub repository URL**, **Streamlit app URL**, and **Berlin_OSM_Report.pdf** in Moodle. A local localhost URL is only accessible on your own machine. The ZIP is a complete project copy for running and validation.
+
+## Week 2 - Software Engineering Restructuring
+
+### Architecture improvements
+
+The project introduces bounded-context packages:
+
+- data_acquisition
+- geo_analysis
+- visualization
+- shared
+
+The existing application remains operational while
+the architecture is improved incrementally.
+
+Two indicator calculations were extracted from
+core/analysis.py into:
+
+osm_berlin/geo_analysis/domain/indicators.py
+
+The domain functions calculate objects per 10,000
+residents and objects per square kilometer.
+
+### Testing and validation
+
+Six characterization tests passed before refactoring.
+All six passed again after refactoring.
+
+Eleven additional domain unit tests were added.
+
+Final pytest result: 17 passed.
+
+Snapshot validation passed for all eight data
+sources, both geographical joins, all three
+indicators and all three map styles.
+
+The Streamlit interface was manually checked,
+including the heatmap, choropleth, ranking table
+and built-in chat assistant.
+
+### Run the tests
+
+Install pytest in the project virtual environment:
+
+    python -m pip install pytest
+
+Execute the tests:
+
+    python -m pytest tests/ -v
+
+Validate the dataset:
+
+    python validate.py --snapshot
+
+Start the application:
+
+    python -m streamlit run main.py
+
+### Software engineering principles
+
+- Single Responsibility Principle
+- Domain-Driven Design
+- Modularization
+- Clean Coding
+- Characterization testing
+- Unit testing
+- Incremental refactoring
+
+### Team documentation
+
+Individual team contributions are available
+in the docs/ directory.
+
+
+### Generative AI usage
+
+See [AI usage documentation](docs/AI_USAGE.md).
