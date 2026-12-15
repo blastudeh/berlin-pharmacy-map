@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import unittest
-from quantum_2027_model import parse_hours,schedule_status,projection,closure_screen
+from quantum_2027_model import parse_hours,schedule_status,projection,closure_screen,align_network
 from quantum_network_import import allowed
 
 FORECAST=json.loads(Path(__file__).with_name('quantum_forecast.json').read_text())
@@ -40,6 +40,15 @@ class QuantumTests(unittest.TestCase):
     def test_district_and_unknown_population(self):
         samples=[[0,0,'a',100,0,'A'],[1000,0,'b',200,0,'B'],[2000,0,'c',None,0,'A']]
         self.assertEqual(closure_screen(samples,[(0,0)],district='A')['known_population'],100)
+    def test_network_alignment_no_guessing(self):
+        snapshot={'points':[{'x':1,'y':2}]}
+        candidate={'point_keys':[[1,2]],'sample_keys':[[3,4,'a'],[5,6,'b']],
+                   'profiles':{m:{'distances_m':[100,200]} for m in ('foot','bicycle')}}
+        sample={'samples':[[5,6,'b'],[7,8,'c'],[3,4,'a']]}
+        result=align_network(candidate,snapshot,sample)
+        self.assertEqual(result['profiles']['foot']['distances_m'],[200,None,100])
+        self.assertEqual(result['matched_samples'],2)
+        self.assertIsNone(align_network(candidate,{'points':[{'x':9,'y':2}]},sample))
     def test_network_access_rules(self):
         self.assertFalse(allowed({'highway':'motorway'},'foot'))
         self.assertFalse(allowed({'highway':'residential','access':'private'},'bicycle'))

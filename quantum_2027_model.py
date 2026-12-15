@@ -68,14 +68,42 @@ def closure_screen(samples,points,closed=(),additions=(),speed=4.5,minutes=10,di
         return np.concatenate([np.sqrt(((c[:,None,:]-p[None,:,:])**2).sum(axis=2).min(axis=1)) for c in np.array_split(coords,max(1,(len(coords)+199)//200))])
     return {'known_population':float(w.sum()),'before':float(w[distances(old)<=threshold].sum()),'after':float(w[distances(new)<=threshold].sum())}
 
+def align_network(candidate,snapshot,enterprise):
+    """Match network distances by exact projected sample coordinate and postal ID.
+
+    Pharmacy coordinates must be identical. New/missing sample keys are unknown,
+    never assigned another sample's distance. Reject duplicate or malformed keys.
+    """
+    if candidate.get('point_keys') != [[p['x'],p['y']] for p in snapshot['points']]:
+        return None
+    original=[tuple(s) for s in candidate.get('sample_keys',[])]
+    current=[tuple(s[:3]) for s in enterprise['samples']]
+    if len(set(original))!=len(original) or not original:
+        return None
+    positions={key:i for i,key in enumerate(original)}
+    matches=[positions.get(key) for key in current]
+    if not any(i is not None for i in matches):
+        return None
+    profiles={}
+    for mode in ('foot','bicycle'):
+        profile=candidate.get('profiles',{}).get(mode,{})
+        distances=profile.get('distances_m',[])
+        if len(distances)!=len(original):
+            return None
+        values=[distances[i] if i is not None else None for i in matches]
+        profiles[mode]={**profile,'distances_m':values,
+                        'known_samples':sum(v is not None for v in values)}
+    return {**candidate,'profiles':profiles,'sample_keys':[list(k) for k in current],
+            'matched_samples':sum(i is not None for i in matches)}
+
+
 def build_quantum(snapshot,enterprise,clinic_path=None,forward=None):
     forecast=json.loads((ROOT/'quantum_forecast.json').read_text(encoding='utf-8'))
     schedules=[parse_hours(p.get('hours','')) for p in snapshot['points']]
     path=ROOT/'quantum_network.json'; network=None
     if path.exists():
         candidate=json.loads(path.read_text(encoding='utf-8'))
-        # Only accept data made for the exact protected coordinate snapshot.
-        if candidate.get('sample_keys')==[s[:3] for s in enterprise['samples']] and candidate.get('point_keys')==[[p['x'],p['y']] for p in snapshot['points']]: network=candidate
+        network=align_network(candidate,snapshot,enterprise)
     clinic_rows=[]
     if clinic_path is None:
         clinic_path=ROOT/'datasets'/'osm_clinics.csv'
