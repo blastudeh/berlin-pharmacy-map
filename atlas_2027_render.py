@@ -1,4 +1,5 @@
 """Translate the existing analysis coordinates to WGS84 for a separate renderer."""
+import base64
 import json
 import math
 from pathlib import Path
@@ -29,6 +30,7 @@ def geojson(data):
 
 def render_atlas(data,geography=None):
     if geography is None: geography=geojson(data)
-    encoded=json.dumps({"snapshot":data,"geo":geography},ensure_ascii=True,allow_nan=False).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+    street = "data:image/jpeg;base64," + base64.b64encode((ROOT/"atlas_street_overview.jpg").read_bytes()).decode("ascii")
+    encoded=json.dumps({"snapshot":data,"geo":geography,"street_overview":street},ensure_ascii=True,allow_nan=False).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     tpl=(ROOT/"atlas_2027.html").read_text()
     return tpl.replace("/* ATLAS_STYLES */",(ROOT/"atlas_2027.css").read_text(),1).replace("/* ATLAS_SCRIPT */",(ROOT/"atlas_2027.js").read_text(),1).replace("__ATLAS_DATA__",encoded,1)

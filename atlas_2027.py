@@ -11,12 +11,12 @@ st.set_page_config(page_title="Berlin Pharmacy Atlas 2027", page_icon="🌐", la
 def prepare(versions):
     return render_atlas(build_payload())
 files=[CFG['file_plz'],CFG['file_dis'],CFG['file_residents'],CFG['file_info'],CFG['sources']['Pharmacies']['file']]
-assets=[Path(__file__).with_name(p) for p in ('atlas_2027_render.py','atlas_2027.html','atlas_2027.css','atlas_2027.js')]
+assets=[Path(__file__).with_name(p) for p in ('atlas_2027_render.py','atlas_2027.html','atlas_2027.css','atlas_2027.js','atlas_street_overview.jpg')]
 try:
     html=prepare(tuple((DATA/name).stat().st_mtime_ns for name in files)+tuple(p.stat().st_mtime_ns for p in assets))
 except (OSError,ValueError) as err:
     st.error(f"Cannot prepare the original snapshot: {err}")
 else:
     st.markdown('<style>.block-container{padding:.15rem .35rem 0;max-width:2400px}header[data-testid="stHeader"]{background:transparent}</style>',unsafe_allow_html=True)
-    st.download_button("Download Atlas (snapshot viewer; street and aerial layers need internet)",html,"Berlin_Pharmacy_Atlas_2027.html","text/html")
+    st.download_button("Download Atlas (offline street overview; live detail, aerial and buildings need internet)",html,"Berlin_Pharmacy_Atlas_2027.html","text/html")
     components.html(html,height=1050,scrolling=True)

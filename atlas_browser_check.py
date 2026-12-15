@@ -16,6 +16,12 @@ def main():
             p.route('https://**/*',lambda route:route.abort())
             p.goto(path.as_uri())
             assert '673' in p.locator('#kpis').inner_text()
+            # Even with all network requests blocked, the real street image loads.
+            p.wait_for_function("document.querySelector('#map-status').textContent.includes('bundled overview')")
+            assert p.locator('#fallback-map').is_visible()
+            assert p.evaluate("document.querySelector('#fallback-map').toDataURL().length > 10000")
+            p.locator('#zoom-plus').click()
+            assert 'bundled overview' in p.locator('#map-status').inner_text()
             p.locator('[data-layer=hex]').click()
             assert p.locator('#yaw').is_visible()
             p.locator('#yaw').fill('45')
@@ -49,6 +55,6 @@ def main():
             p.locator('[data-page=command]').click()
             assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1')
             assert not errors,errors
-            print('PASS: offline command centre, 3D hex camera, district profiles, analytics, treemap, planning, search, presentation, CSV, mobile. Online tiles intentionally not tested.')
+            print('PASS: offline bundled street image, command centre, 3D hex camera, district profiles, analytics, treemap, planning, search, presentation, CSV, mobile. Online tiles intentionally not tested.')
             browser.close()
 if __name__=='__main__':main()
