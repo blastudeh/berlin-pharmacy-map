@@ -1,0 +1,25 @@
+name: Quantum geographic network data
+on:
+  push:
+    branches: [feature/atlas-quantum-2027]
+    paths: ['quantum_network_import.py', '.github/workflows/quantum-network.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt osmium scipy
+      - run: curl --fail --location --retry 2 --max-time 180 https://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf -o /tmp/berlin.osm.pbf
+      - run: python quantum_network_import.py /tmp/berlin.osm.pbf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantum-network-data
+          path: quantum_network.json
+          retention-days: 7
