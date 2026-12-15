@@ -11,7 +11,7 @@ def check(path, screenshots=None):
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         for device, viewport, dpr in [('desktop', {'width':1440,'height':920},2),('mobile',{'width':390,'height':844},3)]:
-            p = browser.new_page(viewport=viewport,device_scale_factor=dpr,reduced_motion='reduce')
+            p = browser.new_page(viewport=viewport,device_scale_factor=dpr,reduced_motion='reduce',has_touch=device=='mobile',is_mobile=device=='mobile')
             errors=[]
             p.on('pageerror', lambda e: errors.append(str(e)))
             p.route('https://**/*',lambda route:route.abort())
@@ -26,6 +26,40 @@ def check(path, screenshots=None):
             def shot(name):
                 if screenshots: p.screenshot(path=str(screenshots/f'{device}-{name}.png'),full_page=device=='mobile')
             shot('day-map')
+            # Exercise real controls and input, not just programmatic search zoom.
+            initial_scale=p.evaluate('qCan[0].qScale')
+            p.locator('#q-plus').click()
+            assert p.evaluate('qstate.zoom')>1.4
+            assert p.evaluate('qCan[0].qScale')>initial_scale*1.4
+            p.locator('#q-map').scroll_into_view_if_needed()
+            box=p.locator('#q-map').bounding_box()
+            x,y=box['x']+box['width']*.45,box['y']+box['height']*.48
+            before=p.evaluate('qstate.zoom')
+            anchor=p.evaluate('([x,y])=>paWorldAt(qCan[0],x,y)',[box['width']*.45,box['height']*.48])
+            if device=='mobile':
+                # Authentic multi-touch through the browser input protocol.
+                cdp=p.context.new_cdp_session(p)
+                def fingers(kind,spread):
+                    pts=[] if spread is None else [
+                        {'x':x-spread,'y':y,'id':0}, {'x':x+spread,'y':y,'id':1}]
+                    cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':pts})
+                fingers('touchStart',25)
+                for spread in (35,45,65,85):
+                    fingers('touchMove',spread)
+                fingers('touchEnd',None)
+                p.wait_for_function('z=>qstate.zoom>z*2',arg=before)
+                cdp.detach()
+            else:
+                p.mouse.move(x,y)
+                p.mouse.wheel(0,-400)
+                p.wait_for_function('z=>qstate.zoom>z*1.3',arg=before)
+            p.wait_for_function('z=>Number(qCan[0].dataset.paZoom)>z',arg=before)
+            after=p.evaluate('([x,y])=>paWorldAt(qCan[0],x,y)',[box['width']*.45,box['height']*.48])
+            assert max(abs(a-b) for a,b in zip(anchor,after))<15,(anchor,after)
+            p.locator('#q-minus').click()
+            assert p.evaluate('qstate.zoom')>1
+            p.locator('#pa-home').click()
+            assert p.evaluate('qstate.zoom')==1
             p.locator('#pa-search').fill('Leipziger Apotheke')
             p.locator('[data-pa-result]').first.wait_for()
             p.locator('[data-pa-result]').first.click()
@@ -35,6 +69,15 @@ def check(path, screenshots=None):
             assert p.locator('#q-map').get_attribute('data-clusters')=='0'
             assert p.evaluate("qCan[0].width/qCan[0].getBoundingClientRect().width>1.8")
             shot('pharmacy-detail')
+            search_scale=p.evaluate('qCan[0].qScale')
+            for _ in range(5):p.locator('#q-plus').click()
+            assert p.evaluate('qstate.zoom')>80
+            assert p.evaluate('qCan[0].qScale')>search_scale*6
+            assert p.locator('#q-map').get_attribute('data-basemap')=='osm-vector'
+            assert p.evaluate('qCan[0].qHDLabels.length>0')
+            shot('deep-street-zoom')
+            for _ in range(5):p.locator('#q-minus').click()
+            assert 11.9<p.evaluate('qstate.zoom')<12.1
             p.locator('#pa-back').click()
             p.locator('#pa-night').click()
             assert p.evaluate("qp.theme==='atlasevening' && qstate.night")
@@ -63,7 +106,7 @@ def check(path, screenshots=None):
             assert p.locator('#pa-sidebar').is_visible()
             assert p.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1")
             assert not errors,errors
-            print(f'PASS {device}: HD vector zoom, city count, real pharmacy search and selection, day/evening, district ranking, cross-filter, inherited comparison, responsive width')
+            print(f'PASS {device}: HD vector zoom, +/- buttons, anchored wheel or real two-finger pinch, deep street zoom, city count, real pharmacy search and selection, day/evening, district ranking, cross-filter, inherited comparison, responsive width')
             p.close()
         if screenshots:
             p=browser.new_page(viewport={'width':1450,'height':900})

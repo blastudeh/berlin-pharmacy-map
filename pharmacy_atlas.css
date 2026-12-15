@@ -98,3 +98,9 @@ body.pa-shell.pa-advanced:has(#quantum.active) #quantum .q-work,body.pa-shell.q-
 #pa-insights{padding:18px 12px}.pa-insights-head{align-items:flex-start;flex-direction:column}.pa-insights-head h1{font-size:27px}.pa-insights-grid{grid-template-columns:minmax(0,1fr);gap:10px}.pa-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pa-metric,.pa-card{padding:13px}.pa-metric strong{font-size:25px}.pa-rank{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.pa-shell *{animation:none!important;transition:none!important}}
+/* Keep map gestures inside the map while leaving the rest of the phone page scrollable. */
+.pa-shell #quantum .q-map-pane canvas{touch-action:none!important;overscroll-behavior:contain}
+@media(max-width:760px){
+ .pa-shell #quantum .q-map-actions{top:12px;bottom:auto}
+ .pa-shell #quantum .q-map-actions button{width:44px;height:44px}
+}

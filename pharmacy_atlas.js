@@ -43,7 +43,7 @@ qpBasemap=function(c,P,w,h,s,cv,inv){
    const p=f.pts;c.moveTo(...P(p[0],p[1]));
    for(let i=2;i<p.length;i+=2)c.lineTo(...P(p[i],p[i+1]));
    if(k>=7)c.closePath();
-   if(qstate.labels&&f.name&&k<=3&&s>.04){
+   if(qstate.labels&&f.name&&k<=4&&s>.04){
     const len=Math.hypot(f.maxX-f.minX,f.maxY-f.minY)*s;
     if(len>=45)labels.push({f,kind:k,len});
    }
@@ -51,7 +51,7 @@ qpBasemap=function(c,P,w,h,s,cv,inv){
   if(k>=7){c.fillStyle=ink;c.fill('nonzero')}
   else {
    const weight=width*(s>.065?1.7:s>.025?1.22:1);
-   if(!night&&k<=3){c.strokeStyle=k<=1?'#c9c4af':'#cdd0c6';c.lineWidth=weight+1.15;c.stroke()}
+   if(!night&&(k<=3||s>.045&&k===4)){c.strokeStyle=k<=1?'#c9c4af':'#c5c8be';c.lineWidth=weight+(k===4?.65:1.15);c.stroke()}
    c.strokeStyle=ink;c.lineWidth=weight;c.stroke();
   }
  }
@@ -202,3 +202,97 @@ const paOldGo=go;go=function(v){if(v!=='quantum'){document.body.classList.remove
 const paOriginalPanel=qPanel;qPanel=function(){paOriginalPanel();paRefreshSidebar()};
 const paOriginalDraw=qDraw;qDraw=function(){paOriginalDraw();if(S.page==='quantum')paUpdateHeader()};
 qpSetTheme('atlasday');qRefresh();paUpdateHeader();
+
+// Atlas-only geographic camera upgrade. Shared data and the inherited camera remain untouched.
+// Touch Events prevent Safari's nested iframe scroll/pinch from stealing a map gesture.
+const paMaxZoom=112,paZoomStep=1.5;
+const paClampZoom=z=>Math.max(.65,Math.min(paMaxZoom,z));
+function paWorldAt(cv,x,y){
+ const r=cv.getBoundingClientRect(),s=qScale();
+ return [qstate.cx+(x-r.width/2)/s,qstate.cy-(y-r.height/2)/s];
+}
+function paRealZoom(cv,z,x,y,anchor=paWorldAt(cv,x,y)){
+ const r=cv.getBoundingClientRect();
+ qstate.zoom=paClampZoom(z);
+ const s=qScale();
+ qstate.cx=anchor[0]-(x-r.width/2)/s;
+ qstate.cy=anchor[1]+(y-r.height/2)/s;
+ qQueueDraw();
+}
+const paInheritedZoomAt=qZoomAt;
+qZoomAt=function(cv,z,x,y){if(qp.mode!=='flat'){paInheritedZoomAt(cv,z,x,y);return}paRealZoom(cv,z,x,y)};
+for(const cv of qCan){
+ cv.style.touchAction='none';
+ // Mouse/trackpad: preserve the geographic point under the cursor.
+ cv.addEventListener('wheel',e=>{
+  if(qp.mode!=='flat')return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const units=e.deltaMode===1?16:e.deltaMode===2?cv.clientHeight:1;
+  const factor=Math.exp(Math.max(-.55,Math.min(.55,-e.deltaY*units*.005)));
+  paRealZoom(cv,qstate.zoom*factor,e.offsetX,e.offsetY);
+ },{capture:true,passive:false});
+ cv.addEventListener('dblclick',e=>{
+  if(qp.mode!=='flat'||['measure','area'].includes(qp.tool)||qstate.routePick||qstate.tab==='plan')return;
+  e.preventDefault();paRealZoom(cv,qstate.zoom*2,e.offsetX,e.offsetY);
+ });
+ cv.addEventListener('keydown',e=>{
+  if(qp.mode!=='flat'||!['+','=','-'].includes(e.key))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  qstate.zoom=paClampZoom(qstate.zoom*(e.key==='-'?1/paZoomStep:paZoomStep));qDraw();
+ },true);
+ // Touch input is handled separately so the inherited pointer-gesture handler
+ // cannot run in parallel, including after a finger is lifted from a pinch.
+ for(const type of ['pointerdown','pointermove','pointerup','pointercancel']){
+  cv.addEventListener(type,e=>{if(qp.mode==='flat'&&e.pointerType==='touch')e.stopImmediatePropagation()},true);
+ }
+ let gesture=null,lastTap=null;
+ const local=t=>{const r=cv.getBoundingClientRect();return [t.clientX-r.left,t.clientY-r.top]};
+ const touches=e=>Array.from(e.targetTouches).slice(0,2).map(local);
+ function initGesture(points,wasMoved=false){
+  if(points.length===2){
+   const [a,b]=points,mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+   gesture={kind:'pinch',distance:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),zoom:qstate.zoom,anchor:paWorldAt(cv,...mid),moved:true};
+  }else if(points.length===1){const p=points[0];gesture={kind:'pan',start:p,anchor:paWorldAt(cv,...p),moved:wasMoved}}
+  else gesture=null;
+ }
+ function suppress(e){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}
+ cv.addEventListener('touchstart',e=>{
+  if(qp.mode!=='flat')return;suppress(e);
+  const pts=touches(e);if(pts.length>1)lastTap=null;initGesture(pts,!!gesture?.moved);
+ },{capture:true,passive:false});
+ cv.addEventListener('touchmove',e=>{
+  if(qp.mode!=='flat')return;suppress(e);
+  const pts=touches(e);
+  if(!gesture||(pts.length===2)!==(gesture.kind==='pinch'))initGesture(pts,true);
+  if(!gesture)return;
+  if(pts.length===2){
+   const [a,b]=pts,mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+   const distance=Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]));
+   paRealZoom(cv,gesture.zoom*distance/gesture.distance,...mid,gesture.anchor);
+  }else if(pts.length===1){
+   const p=pts[0];
+   if(gesture.moved||Math.hypot(p[0]-gesture.start[0],p[1]-gesture.start[1])>5){
+    gesture.moved=true;lastTap=null;paRealZoom(cv,qstate.zoom,...p,gesture.anchor);
+   }
+  }
+ },{capture:true,passive:false});
+ cv.addEventListener('touchend',e=>{
+  if(qp.mode!=='flat')return;suppress(e);
+  const remain=touches(e);
+  if(remain.length){initGesture(remain,true);return}
+  if(gesture&&!gesture.moved&&e.changedTouches.length){
+   const [x,y]=local(e.changedTouches[0]),now=performance.now();
+   if(lastTap&&now-lastTap.time<320&&Math.hypot(x-lastTap.x,y-lastTap.y)<24&&!qstate.routePick&&qstate.tab!=='plan'&&!['measure','area'].includes(qp.tool)){
+    lastTap=null;paRealZoom(cv,qstate.zoom*2,x,y);
+   }else{lastTap={x,y,time:now};qSelectMap(cv,{offsetX:x,offsetY:y})}
+  }
+  gesture=null;
+ },{capture:true,passive:false});
+ cv.addEventListener('touchcancel',e=>{if(qp.mode==='flat'){suppress(e);gesture=null;lastTap=null}},{capture:true,passive:false});
+}
+const paOriginalPlus=$('q-plus').onclick,paOriginalMinus=$('q-minus').onclick;
+$('q-plus').onclick=()=>{if(qp.mode!=='flat'){paOriginalPlus();return}qstate.zoom=paClampZoom(qstate.zoom*paZoomStep);qDraw()};
+$('q-minus').onclick=()=>{if(qp.mode!=='flat'){paOriginalMinus();return}qstate.zoom=paClampZoom(qstate.zoom/paZoomStep);qDraw()};
+const paZoomDraw=qDraw;
+qDraw=function(){paZoomDraw();for(const cv of qCan)cv.dataset.paZoom=String(qstate.zoom)};
+qDraw();
