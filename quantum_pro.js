@@ -97,7 +97,7 @@ function qpLegendEntries(layer,cv){
  return [[qpColors.pharmacy,'Mapped pharmacy']];
 }
 function qpActiveOverlays(layer,cv){const a={};if(!qpMetricLayers.includes(layer)&&layer!=='points'&&layer!=='schedule')a[layer]=.72;
- if(cv===qCan[0]&&qstate.tab!=='plan')for(const [k,on] of Object.entries(qp.overlays))if(on&&k!=='points')a[k]=qp.opacity[k]??.65;
+ if(cv===qCan[0]&&qstate.tab!=='plan')for(const [k,on] of Object.entries(qp.overlays))if(on&&k!=='points'){if(k==='walk')delete a.cycle;if(k==='cycle')delete a.walk;a[k]=qp.opacity[k]??.65;}
  return a;
 }
 function qpAnnotations(c,P,cv){
@@ -114,10 +114,10 @@ qCanvas=function(cv,layer){
  const P=(x,y,z=0)=>{const a=x-qstate.cx,b=y-qstate.cy;return [w/2+(a*co-b*si)*s,h/2-(a*si+b*co)*s*sq-z*s*Math.sin(pitch)]};
  const inv=(x,y)=>{const a=(x-w/2)/s,b=-(y-h/2)/s/sq;return [qstate.cx+a*co+b*si,qstate.cy-a*si+b*co]};cv.qInverse=inv;cv.qScale=s;cv.qProject=P;cv.dataset.camera=three?qp.mode:'flat';
  qpBasemap(c,P,w,h,s,cv,inv);
- if(qpMetricLayers.includes(layer))qpMetric(c,P,layer,.64);
+ if(qpMetricLayers.includes(layer)&&!(three&&qp.mode==='density'))qpMetric(c,P,layer,.64);
  const t=qpEffectivePalette();
  for(const r of D.districts){c.beginPath();for(const poly of r.polygons)for(const ring of poly){ring.forEach((p,i)=>i?c.lineTo(...P(...p)):c.moveTo(...P(...p)));c.closePath()}c.strokeStyle=r.name===qstate.district?t.gold:t.road+'aa';c.lineWidth=r.name===qstate.district?2.3:.85;c.stroke()}
- const overlays=qpActiveOverlays(layer,cv);for(const [k,a] of Object.entries(overlays))qpOverlay(c,P,w,h,s,k,a);
+ const overlays=three&&qp.mode==='density'?{}:qpActiveOverlays(layer,cv);for(const [k,a] of Object.entries(overlays))qpOverlay(c,P,w,h,s,k,a);
  if(three)qpThree(c,P,s,w,h,cv);
  const showPharm=(!qpMetricLayers.includes(layer))||qp.overlays.points;
  if(!three&&qHD.state==='ready')qHDStreetLabels(c,P,w,h,cv);
@@ -142,10 +142,10 @@ qpToolbar.insertAdjacentHTML('beforeend','<button id="qp-tool-button" aria-expan
 $('q-3d').textContent='3D buildings';$('q-hex').textContent='3D density';$('q-3d').removeAttribute('title');
 qpMapBody.insertAdjacentHTML('beforeend','<div id="qp-tools" hidden></div><div id="qp-popup" hidden></div><div id="qp-mini" title="Click to recenter the main map"><canvas id="qp-mini-canvas" width="264" height="180" aria-label="Berlin overview minimap"></canvas></div><div id="qp-map-note" role="status"></div><div id="qp-scale-bar"><div id="qp-scale-line"></div><span id="qp-scale-text"></span></div>');
 document.querySelector('#quantum .q-work').insertAdjacentHTML('beforebegin','<div id="qp-lead" hidden><button id="qp-tour-prev" aria-label="Previous presentation step">←</button><strong id="qp-tour-title"></strong><span id="qp-tour-summary"></span><button id="qp-tour-next" aria-label="Next presentation step">→</button><button id="qp-tour-exit">Exit tour</button></div>');
-titles.quantum='Berlin Quantum Professional';
+titles.quantum='Berlin Quantum Professional';$('page-title').textContent=titles.quantum;
 const qpOldGo=go;go=function(page){if(page!=='quantum'){qpExitTour();$('qp-tools').hidden=true;$('qp-popup').hidden=true}qpOldGo(page)};
 const qpOriginalDraw=qDraw;
-qDraw=function(){if(S.page!=='quantum')return;qpOriginalDraw();qpMiniDraw();const note=qp.mode==='flat'?'':qp.mode==='density'?'3D density • 1 km cells • height encodes mapped count':qp.buildStatus||'Measured buildings · local view';
+qDraw=function(){if(S.page!=='quantum')return;qpOriginalDraw();qpMiniDraw();if(qp.mode==='flat'&&qp.overlays.walk&&qstate.layer==='cycle')$('q-left-label').textContent='Walking overlay · cycling base hidden';if(qp.mode==='flat'&&qp.overlays.cycle&&qstate.layer==='walk')$('q-left-label').textContent='Cycling overlay · walking base hidden';if(qp.mode==='density')$('q-left-label').textContent='3D pharmacy density · mapped count';if(qp.mode==='buildings')$('q-left-label').textContent='3D city · measured heights where available';const note=qp.mode==='flat'?'':qp.mode==='density'?'3D density • 1 km cells • height = mapped count; overlays paused':qp.buildStatus||'Measured buildings · local view';
  $('qp-map-note').textContent=qp.tool==='measure'?(qp.measure.length===2?'Projected straight-line distance · not a walking route':'Measure: click two points'):qp.tool==='area'?(qp.area.length===2?qFmt(qpAreaPoints().length)+' mapped pharmacies in selection':'Select area: click opposite corners'):note;
  $('q-3d').setAttribute('aria-pressed',String(qp.mode==='buildings'));$('q-hex').setAttribute('aria-pressed',String(qp.mode==='density'));
 };
@@ -226,7 +226,7 @@ function qpDownload(blob,name){const url=URL.createObjectURL(blob),a=document.cr
 function qpCSV(points){const rows=[['name','district','postcode','projected_easting_m','projected_northing_m','source'],...points.map(p=>[p.name,p.district,p.postal,p.x+390000,p.y+5820000,'OSM protected snapshot'])];const cell=v=>'"'+String(v??'').replace(/^[=+@-](?=\D)/,"'"+'$&').replaceAll('"','""')+'"';qpDownload(new Blob([rows.map(r=>r.map(cell).join(',')).join('\n')],{type:'text/csv'}),'Quantum_Professional_selection.csv')}
 function qpExportMap(){
  const maps=$('q-second').hidden?[qCan[0]]:qCan,sw=maps.reduce((a,c)=>a+c.getBoundingClientRect().width,0),scale=Math.max(2,1100/sw),w=Math.round(sw*scale),mapH=Math.round(Math.max(...maps.map(c=>c.getBoundingClientRect().height))*scale),out=document.createElement('canvas'),t=qpEffectivePalette();
- out.width=w;out.height=mapH+400;const c=out.getContext('2d');c.fillStyle=t.map;c.fillRect(0,0,out.width,out.height);c.fillStyle=t.ink;c.font='bold 30px system-ui';c.fillText('Berlin Quantum Professional · '+(qstate.district||'All Berlin'),24,38);c.font='18px system-ui';c.fillText(qpLayerName(qstate.layer)+(maps.length===2?' / '+qpLayerName(qstate.other):'')+' · '+qpTheme().name,24,66);
+ out.width=w;out.height=mapH+400;const c=out.getContext('2d');c.fillStyle=t.map;c.fillRect(0,0,out.width,out.height);c.fillStyle=t.ink;c.font='bold 30px system-ui';c.fillText('Berlin Quantum Professional · '+(qstate.district||'All Berlin'),24,38);c.font='18px system-ui';c.fillText((qp.mode==='density'?'3D pharmacy density':qp.mode==='buildings'?'3D measured buildings':qpLayerName(qstate.layer))+(maps.length===2?' / '+qpLayerName(qstate.other):'')+' · '+qpTheme().name,24,66);
  let dx=0;maps.forEach(cv=>{const dw=cv.getBoundingClientRect().width*scale;c.drawImage(cv,dx,86,dw,mapH);dx+=dw});
  c.font='15px system-ui';let x=24,y=mapH+112;const entries=maps.flatMap((cv,i)=>(qp.legend.get(cv)||[]).map(([color,label])=>[color,(maps.length===2?(i?'R · ':'L · '):'')+label]));
  for(const [color,label] of entries){const len=c.measureText(label).width+44;if(x+len>w-10){x=24;y+=20}c.fillStyle=color;c.fillRect(x,y-12,13,13);c.fillStyle=t.ink;c.fillText(label,x+20,y);x+=len}
@@ -244,8 +244,8 @@ async function qpLoadBuildings(){
  }catch(e){if(seq!==qp.buildSeq)return;qp.buildStatus='Measured buildings unavailable · vector map only (no invented heights)'}qDraw();
 }
 function qpSetMode(mode){
- qp.buildSeq++;qp.mode=mode;if(qstate.tab==='compare'||qstate.tab==='plan')qSetTab('explore');if(mode==='flat'){qp.pitch=0;qp.yaw=0}else{qp.pitch=50;qp.yaw=-25}
- if(mode==='buildings'){if(!qstate.district&&qstate.zoom<6){const r=D.districts.find(d=>d.name==='Mitte');qstate.cx=r.x;qstate.cy=r.y}qpLoadBuildings()}else qDraw();qpCloseTools();
+ qp.buildSeq++;const previousMode=qp.mode;qp.mode=mode;if(previousMode==='density'&&mode!=='density'&&qp.previousLayer){qstate.layer=qp.previousLayer;$('q-layer').value=qstate.layer;qp.previousLayer=null;}if(mode==='density'&&previousMode!=='density'){qp.previousLayer=qstate.layer;qstate.layer='points';$('q-layer').value='points';}if(qstate.tab==='compare'||qstate.tab==='plan')qSetTab('explore');if(mode==='flat'){qp.pitch=0;qp.yaw=0}else{qp.pitch=50;qp.yaw=-25}
+ if(mode==='buildings'){if(!qstate.district&&qstate.zoom<6){const r=D.districts.find(d=>d.name==='Mitte');qstate.cx=r.x;qstate.cy=r.y}qpLoadBuildings()}else qRefresh();qpCloseTools();
 }
 $('q-3d').onclick=()=>qpSetMode(qp.mode==='buildings'?'flat':'buildings');$('q-hex').onclick=()=>qpSetMode(qp.mode==='density'?'flat':'density');
 const qpSteps=[['City overview','Explore the mapped pharmacy supply across Berlin.'],['District profile','Compare population-adjusted supply in Mitte.'],['Street-level exploration','Zoom into the HD street network and pharmacy labels.'],['Walking access','Inspect estimated 5, 10 and 15 minute network sample bands, including unknowns.'],['What-if planning','Explore fictional supply changes; these are straight-line screening estimates, not recommendations.']];
