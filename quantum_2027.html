@@ -1,0 +1,29 @@
+<section id="quantum" class="view">
+  <div class="q-top">
+    <div class="q-kpi"><small>MAPPED PHARMACIES</small><strong id="q-count">—</strong><span>Protected OSM snapshot</span></div>
+    <div class="q-kpi"><small>PER 10,000 RESIDENTS</small><strong id="q-rate">—</strong><span>Original population basis</span></div>
+    <div class="q-kpi"><small>10 MIN ACCESS</small><strong id="q-access">—</strong><span id="q-access-label">Geographic screening</span></div>
+    <div class="q-kpi"><small>PROJECTED POPULATION</small><strong id="q-pop">—</strong><span id="q-pop-year">Senate medium forecast</span></div>
+  </div>
+  <div class="q-tabs" role="group" aria-label="Quantum workspace">
+    <button data-qtab="explore" class="selected">◈ Explore</button><button data-qtab="compare">◫ Compare</button><button data-qtab="time">◷ Timeline</button><button data-qtab="plan">⊕ Scenarios</button><button data-qtab="executive">▥ Executive</button><button data-qtab="finder">⌕ Finder</button>
+    <span class="q-spacer"></span><button id="q-contrast" aria-pressed="false">Contrast</button><button id="q-daynight" aria-pressed="false">Day / night</button><button id="q-present" aria-pressed="false">⛶ Present</button>
+  </div>
+  <div class="q-work">
+    <div class="q-mapframe">
+      <div class="q-toolbar"><label>Layer <select id="q-layer" aria-label="Map layer"><option value="points">Pharmacy locations</option><option value="coverage">Pharmacies / 10k</option><option value="density">Pharmacies / km²</option><option value="walk">Walking access</option><option value="cycle">Cycling access</option><option value="transit">Transit stops</option><option value="age">Residents 65+</option><option value="growth">Population growth</option><option value="health">Hospitals / clinics</option><option value="barriers">Water / rail barriers</option><option value="schedule">Scheduled availability</option><option value="scenario">Scenario screening</option></select></label><label>District <select id="q-district" aria-label="Quantum district"><option value="">All Berlin</option></select></label><button id="q-3d">3D city ↗</button><button id="q-hex">3D density ↗</button></div>
+      <div class="q-mapbody" id="q-mapbody">
+        <div class="q-map-pane"><canvas id="q-map" tabindex="0" aria-label="Berlin geographic map. Arrow keys pan, plus and minus zoom."></canvas><div class="q-map-label" id="q-left-label">Berlin · Pharmacy locations</div></div>
+        <div class="q-map-pane" id="q-second" hidden><canvas id="q-map2" tabindex="0" aria-label="Synchronized comparison map"></canvas><div class="q-map-label" id="q-right-label">Comparison</div></div>
+        <div class="q-map-actions"><button id="q-plus" aria-label="Zoom in">+</button><button id="q-minus" aria-label="Zoom out">−</button><button id="q-home" aria-label="Reset map">⌖</button><button id="q-labels" aria-label="Toggle map labels" aria-pressed="true">Aa</button></div>
+        <div id="q-legend" class="q-legend"></div>
+        <div class="q-map-credit">↑ N · <span id="q-scale">—</span> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OSM</a> · <a href="https://basemap.de/" target="_blank" rel="noopener">© basemap.de / BKG</a></div>
+      </div>
+    </div>
+    <aside class="q-insight" aria-label="Quantum insights">
+      <div class="q-panel-head"><span id="q-section-label">DISTRICT INTELLIGENCE</span><button id="q-reset-panel" aria-label="Reset workspace">↺</button></div>
+      <div id="q-content"></div>
+    </aside>
+  </div>
+  <div class="q-foot"><span id="q-source" role="status">Preparing map…</span><span>Team 3 · BHT Berlin · Research prototype</span></div>
+</section>
