@@ -1,5 +1,6 @@
 .streamlit/secrets.toml
 .venv/
+.vscode/
 __pycache__/
 *.pyc
 
