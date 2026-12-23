@@ -4,7 +4,7 @@ Which postal areas have the fewest mapped pharmacies per 10,000 residents? The d
 
 ## Project purpose
 
-The original Team 3 application compares mapped pharmacy availability across Berlin's 190 postal areas and 12 districts, using a fixed OpenStreetMap snapshot and the course population and boundary datasets. Analysts can compare raw mapped counts, objects per km², and objects per 10,000 residents, inspect data quality, and export the comparison. A zero mapped count does not prove that no real pharmacy exists; a population rate is unavailable below 500 residents or when the population is missing. This is a snapshot-based analysis, not a live opening-hours or healthcare-access guarantee.
+We built the original Team 3 Berlin Pharmacy Map to compare mapped pharmacy availability across Berlin's 190 postal areas and 12 districts. We use a fixed OpenStreetMap snapshot and the population and boundary datasets supplied for our course. Our app lets analysts compare raw mapped counts, objects per km² and objects per 10,000 residents, inspect data quality, and export the results. We distinguish zero mapped pharmacies from proof that no real pharmacy exists. We leave the population rate blank when the population is below 500 or missing. Our analysis uses a saved snapshot, not live opening-hours or guaranteed healthcare-access information.
 
 [Original Streamlit app](https://blastudeh-berlin-pharmacy-map.streamlit.app/) · [Week 2 merged pull request (#2)](https://github.com/blastudeh/berlin-pharmacy-map/pull/2)
 
@@ -42,9 +42,9 @@ berlin-pharmacy-map/
 └── .github/workflows/tests.yml        # Automated regression and snapshot checks
 ```
 
-The restructure introduced a package layout; several subpackages are currently placeholders, while the actual acquisition and presentation functions still live in the existing modules above. It is not a microservice architecture. In the implemented design, chat remains a Visualization feature because it reads the current filtered comparison table and quality report, manages only presentation session state, and does not change domain data or recalculate indicators. The two indicator functions are in the Geo Analysis domain.
+During our restructure, we introduced a package layout while keeping the existing application operational. Some subpackages remain placeholders; our current acquisition and presentation functions still live in the existing modules listed above. We have not implemented a microservice architecture. We kept the chatbot in Visualization because it reads the current filtered comparison table and quality report, manages presentation session state, and does not change domain data or recalculate indicators. We placed the two indicator functions in the Geo Analysis domain.
 
-See [Team 3 | Original Berlin Map — architecture diagrams (PDF)](docs/Team_3_Original_Berlin_Map.pdf). Each page includes a clickable reference to the matching editable Figma diagram.
+We documented our architecture in [Team 3 | Original Berlin Map — architecture diagrams (PDF)](docs/Team_3_Original_Berlin_Map.pdf). Each page includes a clickable reference to its editable Figma diagram.
 
 ## Run on Ubuntu
 
