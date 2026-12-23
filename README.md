@@ -2,6 +2,50 @@
 
 Which postal areas have the fewest mapped pharmacies per 10,000 residents? The dashboard combines an OpenStreetMap snapshot with the postal, district and population tables supplied for the Berlin course project. It opens on pharmacies. Use the sidebar to explore seven other sources, including clinics.
 
+## Project purpose
+
+The original Team 3 application compares mapped pharmacy availability across Berlin's 190 postal areas and 12 districts, using a fixed OpenStreetMap snapshot and the course population and boundary datasets. Analysts can compare raw mapped counts, objects per km², and objects per 10,000 residents, inspect data quality, and export the comparison. A zero mapped count does not prove that no real pharmacy exists; a population rate is unavailable below 500 residents or when the population is missing. This is a snapshot-based analysis, not a live opening-hours or healthcare-access guarantee.
+
+[Original Streamlit app](https://blastudeh-berlin-pharmacy-map.streamlit.app/) · [Week 2 merged pull request (#2)](https://github.com/blastudeh/berlin-pharmacy-map/pull/2)
+
+## Folder structure (original main branch)
+
+```text
+berlin-pharmacy-map/
+├── main.py                           # Original Streamlit entry point
+├── config.py                         # Source filters, map choices, thresholds
+├── download_osm.py / import_extract.py # Offline source acquisition/preparation
+├── core/
+│   ├── analysis.py                   # Load, spatially assign, aggregate, quality
+│   ├── methods.py                    # Dashboard, filters, maps and read model
+│   ├── builtin_chat.py               # Active deterministic table-based chat
+│   └── chat.py / HelperTools.py        # Earlier optional integration helpers
+├── osm_berlin/
+│   ├── data_acquisition/
+│   │   ├── application/
+│   │   ├── domain/
+│   │   └── infrastructure/
+│   ├── geo_analysis/
+│   │   ├── application/
+│   │   ├── domain/indicators.py       # Two current pure indicator functions
+│   │   └── infrastructure/
+│   ├── visualization/domain/
+│   └── shared/
+├── datasets/                         # Saved OSM, postal/district and population tables
+├── tests/
+│   ├── test_analysis.py               # Six characterization cases
+│   └── geo_analysis/domain/test_indicators.py # Eleven isolated unit cases
+├── docs/                             # Team contributions and engineering review
+├── evidence/                         # Original screenshots and validation output
+├── validate.py                       # Source, join, rate and map checks
+├── requirements.txt
+└── .github/workflows/tests.yml        # Automated regression and snapshot checks
+```
+
+The restructure introduced a package layout; several subpackages are currently placeholders, while the actual acquisition and presentation functions still live in the existing modules above. It is not a microservice architecture. In the implemented design, chat remains a Visualization feature because it reads the current filtered comparison table and quality report, manages only presentation session state, and does not change domain data or recalculate indicators. The two indicator functions are in the Geo Analysis domain.
+
+See [Team 3 | Original Berlin Map — architecture diagrams (PDF)](docs/Team_3_Original_Berlin_Map.pdf). Each page includes a clickable reference to the matching editable Figma diagram.
+
 ## Run on Ubuntu
 
 1. Download the ZIP into **Downloads**. Open Terminal with **Ctrl+Alt+T**.
